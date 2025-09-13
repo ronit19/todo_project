@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>To-Do List</title>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <p><a href="/add">Add new task</a></p>
+  {% if tasks %}
+    <ul>
+      {% for t in tasks %}
+        <li>
+          <strong>{{ t.title }}</strong> — {{ t.description or "" }} <br/>
+          Due: {{ t.due_date or "N/A" }} | Status: {{ t.status }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No tasks yet.</p>
+  {% endif %}
+</body>
+</html>
